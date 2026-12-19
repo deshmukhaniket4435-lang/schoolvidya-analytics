@@ -1,0 +1,83 @@
+table ERP_Activity
+	lineageTag: 6dc0ad02-a570-5baa-bd5a-c2df27397dd4
+
+	column Activity_ID
+		dataType: string
+		isKey
+		lineageTag: ed7de0fe-372d-54b9-9270-4792def9733d
+		summarizeBy: none
+		sourceColumn: Activity_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Student_ID
+		dataType: string
+		lineageTag: b0a3f88a-edde-5d03-8b65-b67f58a8cbc8
+		summarizeBy: none
+		sourceColumn: Student_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column School_ID
+		dataType: string
+		lineageTag: aa1c9a21-4119-5285-ab51-825b8f8af727
+		summarizeBy: none
+		sourceColumn: School_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Activity_Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 601f4b50-2dff-558c-9dba-406a1bc0bae9
+		summarizeBy: none
+		sourceColumn: Activity_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Activity_Type
+		dataType: string
+		lineageTag: 7b38daa8-3795-5c48-93af-27abb2626a88
+		summarizeBy: none
+		sourceColumn: Activity_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Access_Device
+		dataType: string
+		lineageTag: 69fb4bf5-6aa7-57c3-b88d-ee18e84d75e3
+		summarizeBy: none
+		sourceColumn: Access_Device
+
+		annotation SummarizationSetBy = Automatic
+
+	column Session_Minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: a081403b-1aa8-5e0e-9396-612e3942f39d
+		summarizeBy: sum
+		sourceColumn: Session_Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column ERP_Version
+		dataType: string
+		lineageTag: d5c8a2ce-4094-53dd-9d76-2e36e3387380
+		summarizeBy: none
+		sourceColumn: ERP_Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ERP_Activity = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),
+					SheetData = Source{[Item="ERP_Activity",Kind="Sheet"]}[Data],
+					PromotedHeaders = Table.PromoteHeaders(SheetData, [PromoteAllScalars=true]),
+					ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Activity_ID", type text}, {"Student_ID", type text}, {"School_ID", type text}, {"Activity_Date", type date}, {"Activity_Type", type text}, {"Access_Device", type text}, {"Session_Minutes", Int64.Type}, {"ERP_Version", type text}}, "en-US")
+				in
+					ChangedType
+

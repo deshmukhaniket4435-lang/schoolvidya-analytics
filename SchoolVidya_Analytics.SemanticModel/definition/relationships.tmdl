@@ -1,0 +1,67 @@
+relationship 3ebfd8e3-d24b-56d9-831a-d21af99048a8
+	fromColumn: Classes.School_ID
+	toColumn: Schools.School_ID
+
+relationship f4466d7d-a136-52df-8004-79a8383116f6
+	fromColumn: Students.Class_ID
+	toColumn: Classes.Class_ID
+
+relationship 3c9a692d-19ef-5b95-ad6f-6a5e848b9bca
+	isActive: false
+	fromColumn: Students.School_ID
+	toColumn: Schools.School_ID
+
+relationship 8d75142b-b22e-5687-ba1a-170b99264c8e
+	fromColumn: Teachers.School_ID
+	toColumn: Schools.School_ID
+
+relationship 18d6e498-df1c-5538-924d-92abeecd99ea
+	isActive: false
+	fromColumn: Classes.Class_Teacher_ID
+	toColumn: Teachers.Teacher_ID
+
+relationship 259b98cc-e54e-5c23-9ec2-167ad9b955aa
+	fromColumn: Admissions.School_ID
+	toColumn: Schools.School_ID
+
+relationship a6d9d1fd-e2de-523d-8c41-740d3f83a338
+	fromColumn: Attendance.Student_ID
+	toColumn: Students.Student_ID
+
+relationship 4c5322b1-bd3b-5811-8177-9806bb1a576a
+	fromColumn: Fees.Student_ID
+	toColumn: Students.Student_ID
+
+relationship 34463725-846f-5f62-929b-2d2c88672b39
+	fromColumn: Exam_Results.Student_ID
+	toColumn: Students.Student_ID
+
+relationship 2a3404e5-b46d-5373-9109-25e450814bf8
+	fromColumn: ERP_Activity.Student_ID
+	toColumn: Students.Student_ID
+
+relationship 90ecd06a-72b2-5ba4-b6b0-c4ca8d347be0
+	fromColumn: Attendance.Attendance_Date
+	toColumn: Calendar.Date
+
+relationship cea9d510-3801-59e8-bbfe-59ac8b2bc7e1
+	fromColumn: Fees.Due_Date
+	toColumn: Calendar.Date
+
+relationship 530f4a86-efec-5ce8-b1e9-2f56572c4c96
+	isActive: false
+	fromColumn: Fees.Payment_Date
+	toColumn: Calendar.Date
+
+relationship df283c58-9a26-5195-a168-b56c17a9ef5e
+	fromColumn: Exam_Results.Exam_Date
+	toColumn: Calendar.Date
+
+relationship 235114d0-e675-5801-8ef7-08dabf0616b8
+	fromColumn: Admissions.Application_Date
+	toColumn: Calendar.Date
+
+relationship 679de989-ec2c-5cae-9687-905dbd310b0b
+	fromColumn: ERP_Activity.Activity_Date
+	toColumn: Calendar.Date
+

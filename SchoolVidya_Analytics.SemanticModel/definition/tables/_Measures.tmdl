@@ -1,0 +1,420 @@
+table _Measures
+	lineageTag: 95773630-fd73-588d-b50f-ca48a2c3f505
+
+	/// Distinct count of all student records.
+	measure 'Total Students' = DISTINCTCOUNT(Students[Student_ID])
+		formatString: #,##0
+		displayFolder: Student Metrics
+		lineageTag: ea441eab-aeec-5256-a4cf-085555d9d746
+
+	/// Distinct count of Student_ID where Student_Status = Active.
+	measure 'Active Students' = CALCULATE(DISTINCTCOUNT(Students[Student_ID]), Students[Student_Status] = "Active")
+		formatString: #,##0
+		displayFolder: Student Metrics
+		lineageTag: 299dac5a-6ff5-5853-a04e-e92cba0f3bbb
+
+	/// Active students divided by total student records.
+	measure 'Student Retention %' = DIVIDE([Active Students], [Total Students], 0)
+		formatString: 0.0%
+		displayFolder: Student Metrics
+		lineageTag: 29d57247-26ff-5aab-bb43-d3d9ab9d68f0
+
+	measure 'Active Students Subtitle' = FORMAT([Active Students], "#,##0") & " Active (" & FORMAT([Student Retention %], "0.0%") & ")"
+		displayFolder: Display Labels
+		lineageTag: 7daa6ce7-8b08-5d1e-a9ff-e3be2be77f4f
+
+	/// Total distinct classes across selected schools.
+	measure 'Total Classes' = DISTINCTCOUNT(Classes[Class_ID])
+		formatString: #,##0
+		displayFolder: Structure Metrics
+		lineageTag: ca446e61-cd8d-5a25-82b3-ed3eb30c9879
+
+	/// Total distinct schools.
+	measure 'Total Schools' = DISTINCTCOUNT(Schools[School_ID])
+		formatString: #,##0
+		displayFolder: Structure Metrics
+		lineageTag: af9d3f7b-31e6-55ef-a11e-16b635cd626a
+
+	/// Total distinct teachers.
+	measure 'Total Teachers' = DISTINCTCOUNT(Teachers[Teacher_ID])
+		formatString: #,##0
+		displayFolder: Teacher Metrics
+		lineageTag: 9e80d860-b0e1-5646-87aa-aa22d745ea42
+
+	/// Distinct teachers with Active status.
+	measure 'Active Teachers' = CALCULATE(DISTINCTCOUNT(Teachers[Teacher_ID]), Teachers[Teacher_Status] = "Active")
+		formatString: #,##0
+		displayFolder: Teacher Metrics
+		lineageTag: 129dae69-b437-5b5a-a9c3-55ab166e9546
+
+	/// Distinct teachers currently On Leave.
+	measure 'On Leave Teachers' = CALCULATE(DISTINCTCOUNT(Teachers[Teacher_ID]), Teachers[Teacher_Status] = "On Leave")
+		formatString: #,##0
+		displayFolder: Teacher Metrics
+		lineageTag: 1372a97a-4b61-5cb2-832b-7b8ec10b8926
+
+	/// Distinct Permanent teachers.
+	measure 'Permanent Teachers' = CALCULATE(DISTINCTCOUNT(Teachers[Teacher_ID]), Teachers[Employment_Type] = "Permanent")
+		formatString: #,##0
+		displayFolder: Teacher Metrics
+		lineageTag: b737eeae-acce-5889-a491-1946fc960e45
+
+	/// Distinct Contract teachers.
+	measure 'Contract Teachers' = CALCULATE(DISTINCTCOUNT(Teachers[Teacher_ID]), Teachers[Employment_Type] = "Contract")
+		formatString: #,##0
+		displayFolder: Teacher Metrics
+		lineageTag: 9c62b6f0-5cc7-58cf-b3b7-7ffc934f4a27
+
+	/// Active teachers as a share of total teachers.
+	measure 'Teacher Active %' = DIVIDE([Active Teachers], [Total Teachers], 0)
+		formatString: 0.0%
+		displayFolder: Teacher Metrics
+		lineageTag: 44f26a5e-7744-59ec-9a8c-c5ec311c7b90
+
+	/// Total attendance log records.
+	measure 'Total Attendance Records' = COUNTROWS(Attendance)
+		formatString: #,##0
+		displayFolder: Attendance Metrics
+		lineageTag: 9bed6dd6-472f-5c5b-ba20-be14b9e6b764
+
+	/// Count of Present attendance records.
+	measure 'Present Count' = CALCULATE(COUNTROWS(Attendance), Attendance[Attendance_Status] = "Present")
+		formatString: #,##0
+		displayFolder: Attendance Metrics
+		lineageTag: 81d57c24-4850-5137-9bc7-40b484d530ad
+
+	/// Count of Late attendance records.
+	measure 'Late Count' = CALCULATE(COUNTROWS(Attendance), Attendance[Attendance_Status] = "Late")
+		formatString: #,##0
+		displayFolder: Attendance Metrics
+		lineageTag: 23196543-a513-592c-967b-04a32519939d
+
+	/// Count of Half Day attendance records.
+	measure 'Half Day Count' = CALCULATE(COUNTROWS(Attendance), Attendance[Attendance_Status] = "Half Day")
+		formatString: #,##0
+		displayFolder: Attendance Metrics
+		lineageTag: d2db9500-839b-526a-ba5d-bb04bf92f06c
+
+	/// Count of Absent attendance records.
+	measure 'Absent Count' = CALCULATE(COUNTROWS(Attendance), Attendance[Attendance_Status] = "Absent")
+		formatString: #,##0
+		displayFolder: Attendance Metrics
+		lineageTag: c57fee69-5b60-564d-9e42-a3e1c3b6e9e7
+
+	/// (Present + Late + 0.5 * Half Day) / Total attendance records.
+	measure 'Attendance %' = DIVIDE([Present Count] + [Late Count] + (0.5 * [Half Day Count]), [Total Attendance Records], 0)
+		formatString: 0.0%
+		displayFolder: Attendance Metrics
+		lineageTag: 80afee28-23f8-56eb-bf2b-07014e18eea1
+
+	/// (Present + Late + Half Day) / Total attendance records.
+	measure 'Attendance % (Inclusive)' = DIVIDE([Present Count] + [Late Count] + [Half Day Count], [Total Attendance Records], 0)
+		formatString: 0.0%
+		displayFolder: Attendance Metrics
+		lineageTag: 2f030684-76d6-57a5-ba78-b2d3a09bfba9
+
+	/// Absent attendance records / Total attendance records.
+	measure 'Absenteeism %' = DIVIDE([Absent Count], [Total Attendance Records], 0)
+		formatString: 0.0%
+		displayFolder: Attendance Metrics
+		lineageTag: 1b37e208-09a8-56cb-b539-62712a5c2b85
+
+	measure 'Attendance Subtitle' = FORMAT([Present Count], "#,##0") & " Present | " & FORMAT([Absenteeism %], "0.0%") & " Absent"
+		displayFolder: Display Labels
+		lineageTag: 4b4e45ed-60c6-5213-b27d-104d72efdf50
+
+	/// Total scheduled fee amount due in INR.
+	measure 'Total Fees Due' = SUM(Fees[Amount_Due])
+		formatString: ₹#,##0
+		displayFolder: Fee Metrics
+		lineageTag: fc5fbb72-4b5e-512c-bee9-8604fb52cd27
+
+	/// Total fee amount paid in INR.
+	measure 'Total Fees Collected' = SUM(Fees[Amount_Paid])
+		formatString: ₹#,##0
+		displayFolder: Fee Metrics
+		lineageTag: 03aaa8ee-1fd8-5c8b-86c8-a305c70e106d
+
+	/// Total remaining fee balance in INR.
+	measure 'Outstanding Fees' = SUM(Fees[Balance])
+		formatString: ₹#,##0
+		displayFolder: Fee Metrics
+		lineageTag: c43baa81-2f11-5447-b98f-3ebe3338e5b4
+
+	/// Total fees due expressed in INR Lakhs.
+	measure 'Total Fees Due (₹ Lakhs)' = DIVIDE([Total Fees Due], 100000, 0)
+		formatString: ₹#,##0.00 L
+		displayFolder: Fee Metrics
+		lineageTag: 9cef6237-bde2-52ea-92ba-1bd37cdf0f21
+
+	/// Total fees collected expressed in INR Lakhs.
+	measure 'Fees Collected (₹ Lakhs)' = DIVIDE([Total Fees Collected], 100000, 0)
+		formatString: ₹#,##0.00 L
+		displayFolder: Fee Metrics
+		lineageTag: 4e7edf59-b44d-5f3a-9745-b29c04dbe508
+
+	/// Outstanding fees balance expressed in INR Lakhs.
+	measure 'Outstanding Fees (₹ Lakhs)' = DIVIDE([Outstanding Fees], 100000, 0)
+		formatString: ₹#,##0.00 L
+		displayFolder: Fee Metrics
+		lineageTag: 9a70c1a3-f2f2-59dd-8720-b6c9cde52fa1
+
+	/// SUM(Amount_Paid) / SUM(Amount_Due).
+	measure 'Fee Collection %' = DIVIDE([Total Fees Collected], [Total Fees Due], 0)
+		formatString: 0.0%
+		displayFolder: Fee Metrics
+		lineageTag: 127cfcdb-2f06-5daa-90f4-986cfe121ff1
+
+	/// SUM(Balance) / SUM(Amount_Due).
+	measure 'Outstanding Fees %' = DIVIDE([Outstanding Fees], [Total Fees Due], 0)
+		formatString: 0.0%
+		displayFolder: Fee Metrics
+		lineageTag: 73215f55-39fc-5554-b1f2-720e770dfeca
+
+	measure 'Fee Collection Subtitle' = FORMAT([Fee Collection %], "0.0%") & " Collected"
+		displayFolder: Display Labels
+		lineageTag: e9fc1b27-126d-5bb5-b711-7e9262cd26c5
+
+	/// Total exam result rows.
+	measure 'Total Exam Entries' = COUNTROWS(Exam_Results)
+		formatString: #,##0
+		displayFolder: Academic Metrics
+		lineageTag: ee9374fc-1985-51e7-a430-7b1224b6eaa7
+
+	/// Average percentage across exam results.
+	measure 'Avg Academic Score %' = DIVIDE(AVERAGE(Exam_Results[Percentage]), 100, 0)
+		formatString: 0.0%
+		displayFolder: Academic Metrics
+		lineageTag: d11ec9e3-f4c7-593a-86b5-2e2dbe81a047
+
+	/// Average marks obtained.
+	measure 'Avg Marks Obtained' = AVERAGE(Exam_Results[Marks_Obtained])
+		formatString: 0.0
+		displayFolder: Academic Metrics
+		lineageTag: 9f6feab6-cc95-58e8-b7c8-537ddd5075d8
+
+	/// Count of Pass result rows.
+	measure 'Pass Count' = CALCULATE(COUNTROWS(Exam_Results), Exam_Results[Result_Status] = "Pass")
+		formatString: #,##0
+		displayFolder: Academic Metrics
+		lineageTag: 54f017ef-4fbb-5d5c-9277-c82976567bd8
+
+	/// Count of Fail result rows.
+	measure 'Fail Count' = CALCULATE(COUNTROWS(Exam_Results), Exam_Results[Result_Status] = "Fail")
+		formatString: #,##0
+		displayFolder: Academic Metrics
+		lineageTag: 7a755022-0060-546d-8fab-bc2fe65d5710
+
+	/// Pass result rows / Total result rows.
+	measure 'Pass %' = DIVIDE([Pass Count], [Total Exam Entries], 0)
+		formatString: 0.0%
+		displayFolder: Academic Metrics
+		lineageTag: 6b1eee08-829d-568d-b31f-2b176f7f81fc
+
+	/// Total admission applications / enquiries.
+	measure 'Total Applications' = COUNTROWS(Admissions)
+		formatString: #,##0
+		displayFolder: Admissions Metrics
+		lineageTag: 818568c6-eec5-5b8a-8056-527b09aab9e6
+
+	/// Applications currently in Enquiry status.
+	measure 'Enquiry Count' = CALCULATE(COUNTROWS(Admissions), Admissions[Application_Status] = "Enquiry")
+		formatString: #,##0
+		displayFolder: Admissions Metrics
+		lineageTag: fb514d43-71d2-5d64-85d5-e277f183ad95
+
+	/// Applications currently In Review.
+	measure 'In Review Count' = CALCULATE(COUNTROWS(Admissions), Admissions[Application_Status] = "In Review")
+		formatString: #,##0
+		displayFolder: Admissions Metrics
+		lineageTag: a2d35a55-08ca-53bd-9db4-16bbab521fbf
+
+	/// Applications progressed to In Review or Admitted.
+	measure 'Shortlisted Count' = CALCULATE(COUNTROWS(Admissions), Admissions[Application_Status] IN {"In Review", "Admitted"})
+		formatString: #,##0
+		displayFolder: Admissions Metrics
+		lineageTag: 28c09c20-edba-5260-a2d2-3b31b307d533
+
+	/// Total admitted applicants.
+	measure 'Admitted Count' = CALCULATE(COUNTROWS(Admissions), Admissions[Application_Status] = "Admitted")
+		formatString: #,##0
+		displayFolder: Admissions Metrics
+		lineageTag: d9d472ca-94b9-5ff5-97fe-ed633a9ca056
+
+	/// Total rejected applications.
+	measure 'Rejected Count' = CALCULATE(COUNTROWS(Admissions), Admissions[Application_Status] = "Rejected")
+		formatString: #,##0
+		displayFolder: Admissions Metrics
+		lineageTag: aff49233-f43e-5add-aac5-e684930b88e7
+
+	/// Admitted applications / Total applications.
+	measure 'Admission Conversion %' = DIVIDE([Admitted Count], [Total Applications], 0)
+		formatString: 0.0%
+		displayFolder: Admissions Metrics
+		lineageTag: ac1a0b20-4946-514a-a435-a0c771a4e2e1
+
+	measure 'Admissions Subtitle' = FORMAT([Admitted Count], "#,##0") & " Admitted (" & FORMAT([Admission Conversion %], "0.0%") & ")"
+		displayFolder: Display Labels
+		lineageTag: 4308e963-1673-5f10-adf9-bdf23e8b8745
+
+	/// Dynamic funnel stage count for Overview funnel chart.
+	measure 'Funnel Stage Count' = SWITCH(SELECTEDVALUE(Admission_Funnel_Stages[StageOrder]), 1, [Total Applications], 2, [Shortlisted Count], 3, [Admitted Count], [Total Applications])
+		formatString: #,##0
+		displayFolder: Admissions Metrics
+		lineageTag: ed97c7b3-416a-576d-a631-354d5f499946
+
+	/// Total ERP activity log records.
+	measure 'Total ERP Activities' = COUNTROWS(ERP_Activity)
+		formatString: #,##0
+		displayFolder: ERP Usage Metrics
+		lineageTag: 853b8e70-1695-58de-875e-6def725bec0a
+
+	/// Activity count for Online ERP schools.
+	measure 'Online ERP Engagement' = CALCULATE(COUNTROWS(ERP_Activity), ERP_Activity[ERP_Version] = "Online")
+		formatString: #,##0
+		displayFolder: ERP Usage Metrics
+		lineageTag: e001dea7-4327-59b0-90af-f03008749dbb
+
+	/// Activity count for Offline ERP schools.
+	measure 'Offline ERP Usage' = CALCULATE(COUNTROWS(ERP_Activity), ERP_Activity[ERP_Version] = "Offline")
+		formatString: #,##0
+		displayFolder: ERP Usage Metrics
+		lineageTag: 78222468-a018-58cf-9ff0-0407eb4a5ca0
+
+	/// Average ERP session duration in minutes.
+	measure 'Avg Session Minutes' = AVERAGE(ERP_Activity[Session_Minutes])
+		formatString: 0.0
+		displayFolder: ERP Usage Metrics
+		lineageTag: b9dc668c-e999-5bcd-8ffc-000fc307028a
+
+	/// Count of schools on Online ERP.
+	measure 'Online Schools Count' = CALCULATE(DISTINCTCOUNT(Schools[School_ID]), Schools[ERP_Version] = "Online")
+		formatString: #,##0
+		displayFolder: ERP Usage Metrics
+		lineageTag: 554e6609-ca4b-5521-8733-263206ec7501
+
+	/// Count of schools on Offline ERP.
+	measure 'Offline Schools Count' = CALCULATE(DISTINCTCOUNT(Schools[School_ID]), Schools[ERP_Version] = "Offline")
+		formatString: #,##0
+		displayFolder: ERP Usage Metrics
+		lineageTag: cfec7122-9db2-588b-a530-78965809b519
+
+	/// Share of schools using Online ERP.
+	measure 'Online Schools %' = DIVIDE([Online Schools Count], [Total Schools], 0)
+		formatString: 0.0%
+		displayFolder: ERP Usage Metrics
+		lineageTag: 28065672-cc27-5b4b-9153-12a610c2f7ef
+
+	/// Composite 0-100 score weighted across Attendance (30%), Fee Collection (30%), Pass % (25%), and Online ERP Adoption (15%).
+	measure 'School Health Index' = ROUND(100 * (0.30 * [Attendance %] + 0.30 * [Fee Collection %] + 0.25 * [Pass %] + 0.15 * DIVIDE([Online Schools Count], [Total Schools], 0)), 1)
+		formatString: 0.0
+		displayFolder: Executive Health
+		lineageTag: eff75476-23a7-5e86-a770-79d78c9c1fd8
+
+	/// Active students with Attendance < 85% or Avg Exam % < 50%.
+	measure 'High Risk Students' = CALCULATE(DISTINCTCOUNT(Students[Student_ID]), Students[Student_Status] = "Active", Students[Risk Tier] = "High Risk")
+		formatString: #,##0
+		displayFolder: Risk & Simulator
+		lineageTag: 54c39179-b3d3-5885-b232-93f7928a4934
+
+	/// Active students with Attendance 85%-90% or Pending Balance > ₹10,000.
+	measure 'Watchlist Students' = CALCULATE(DISTINCTCOUNT(Students[Student_ID]), Students[Student_Status] = "Active", Students[Risk Tier] = "Watchlist")
+		formatString: #,##0
+		displayFolder: Risk & Simulator
+		lineageTag: 7c18f969-d54f-5456-919f-6b193a911dce
+
+	/// Active students in Safe risk tier.
+	measure 'Safe Students' = CALCULATE(DISTINCTCOUNT(Students[Student_ID]), Students[Student_Status] = "Active", Students[Risk Tier] = "Safe")
+		formatString: #,##0
+		displayFolder: Risk & Simulator
+		lineageTag: 2333b7bc-f70c-5258-8f8d-138233aba4ad
+
+	/// Pending fee balance across High Risk and Watchlist active students.
+	measure 'At-Risk Fee Exposure (₹ Lakhs)' = DIVIDE(CALCULATE(SUM(Fees[Balance]), Students[Student_Status] = "Active", Students[Risk Tier] IN {"High Risk", "Watchlist"}), 100000, 0)
+		formatString: ₹#,##0.00 L
+		displayFolder: Risk & Simulator
+		lineageTag: db72e42c-2106-51bb-ae36-d506919cfd74
+
+	/// What-if recovery percentage from Fee_Recovery_Sim slider (defaults to 30%).
+	measure 'Selected Recovery Rate %' = SELECTEDVALUE(Fee_Recovery_Sim[Recovery_Rate], 0.30)
+		formatString: 0%
+		displayFolder: Risk & Simulator
+		lineageTag: 23229d49-6695-5060-98a2-a45b69b23f8a
+
+	/// Simulated fee recovery from at-risk students.
+	measure 'Simulated Extra Recovery (₹ Lakhs)' = [At-Risk Fee Exposure (₹ Lakhs)] * [Selected Recovery Rate %]
+		formatString: ₹#,##0.00 L
+		displayFolder: Risk & Simulator
+		lineageTag: 82b7b896-e014-54cc-9432-ed9d65598572
+
+	/// Current collected fees plus simulated recovery.
+	measure 'Projected Fee Collection (₹ Lakhs)' = [Fees Collected (₹ Lakhs)] + [Simulated Extra Recovery (₹ Lakhs)]
+		formatString: ₹#,##0.00 L
+		displayFolder: Risk & Simulator
+		lineageTag: 44c970f7-56f0-57f8-be2d-7bc296afc99b
+
+	/// Projected fee collection % after simulated recovery.
+	measure 'Projected Collection Rate %' = DIVIDE([Total Fees Collected] + ([Simulated Extra Recovery (₹ Lakhs)] * 100000), [Total Fees Due], 0)
+		formatString: 0.0%
+		displayFolder: Risk & Simulator
+		lineageTag: b6a7ec36-adf0-5862-84eb-5907aebc5fad
+
+	/// Average student attendance % for scatter & intervention visuals (Active students only).
+	measure 'Student Avg Attendance' = CALCULATE(AVERAGE(Students[Student Attendance %]), Students[Student_Status] = "Active")
+		formatString: 0.0%
+		displayFolder: Risk & Simulator
+		lineageTag: 82bb734c-e611-5a1b-91ea-10bb7394801b
+
+	/// Average student exam score % for scatter & intervention visuals (Active students only).
+	measure 'Student Avg Score' = CALCULATE(AVERAGE(Students[Student Avg Exam %]), Students[Student_Status] = "Active")
+		formatString: 0.0%
+		displayFolder: Risk & Simulator
+		lineageTag: 544aefe5-0766-55e3-ac53-4e5d252743fd
+
+	/// Total pending fee balance for scatter & intervention visuals (Active students only).
+	measure 'Student Total Pending' = CALCULATE(SUM(Students[Student Pending Balance]), Students[Student_Status] = "Active")
+		formatString: ₹#,##0
+		displayFolder: Risk & Simulator
+		lineageTag: a0591318-53b2-5e17-8ee5-61f0cfd794d0
+
+	measure 'Insight 1' = "✓ " & FORMAT([Total Students], "#,##0") & " students (" & FORMAT([Active Students], "#,##0") & " active) across " & FORMAT([Total Schools], "#,##0") & " schools."
+		displayFolder: Insights
+		lineageTag: 8131fad5-005b-5164-9f0a-0d1cf4ca239d
+
+	measure 'Insight 2' = "✓ Attendance avg is " & FORMAT([Attendance %], "0.0%") & " (" & FORMAT([Absenteeism %], "0.0%") & " absent)."
+		displayFolder: Insights
+		lineageTag: ef3caeb7-c488-5bd0-850d-9d85cf869095
+
+	measure 'Insight 3' = "✓ Fee collection: " & FORMAT([Fee Collection %], "0.0%") & " (₹" & FORMAT([Fees Collected (₹ Lakhs)], "#,##0.00") & " L collected)."
+		displayFolder: Insights
+		lineageTag: 0444ef50-028f-51bf-be1b-1a5e1afb8f13
+
+	measure 'Insight 4' = "✓ " & FORMAT([Admitted Count], "#,##0") & " admitted of " & FORMAT([Total Applications], "#,##0") & " apps (" & FORMAT([Admission Conversion %], "0.0%") & " conv)."
+		displayFolder: Insights
+		lineageTag: 1440a746-868b-54b5-a236-b54d6bd8c599
+
+	measure 'Insight 5' = "✓ " & FORMAT([Online Schools %], "0%") & " Online ERP (" & FORMAT([High Risk Students], "#,##0") & " High-Risk students)."
+		displayFolder: Insights
+		lineageTag: 01ecee95-2952-57be-9efc-4de5072183f8
+
+	/// Three evidence-based management recommendations for SchoolVidya leadership.
+	measure 'Management Recommendations' =
+			"1. Fee Recovery: Prioritize outreach for " & FORMAT([High Risk Students], "#,##0") & " High Risk and " & FORMAT([Watchlist Students], "#,##0") & " Watchlist students holding ₹" & FORMAT([At-Risk Fee Exposure (₹ Lakhs)], "#,##0.00") & " L in pending fees." & UNICHAR(10) &
+			"2. ERP Migration: Migrate the " & FORMAT([Offline Schools Count], "#,##0") & " Offline ERP schools (Health Index ~72–73) to Online ERP (Health Index ~88–89) to strengthen operational tracking." & UNICHAR(10) &
+			"3. Admissions Counseling: Strengthen lead follow-up at Bright Future School (45.9% conversion vs 66.7% at Little Scholars Academy)."
+		displayFolder: Insights
+		lineageTag: 4c8d2a1b-9e3f-4f7c-b621-8a3f9d51c0e4
+
+	column _Dummy
+		dataType: string
+		isHidden
+		lineageTag: 93a3b534-e688-5611-828a-fc766f83f2c0
+		summarizeBy: none
+		sourceColumn: [_Dummy]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = DATATABLE("_Dummy", STRING, {{""}})
+

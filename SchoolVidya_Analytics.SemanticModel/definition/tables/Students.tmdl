@@ -1,0 +1,195 @@
+table Students
+	lineageTag: 63783c3b-e401-50ef-9a40-8bbc8f0c6d82
+
+	column Student_ID
+		dataType: string
+		isKey
+		lineageTag: 3c1b72d0-3cbe-5ff2-b767-4c6e2de5988b
+		summarizeBy: none
+		sourceColumn: Student_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column School_ID
+		dataType: string
+		lineageTag: e6d8bc50-9198-5475-a4c9-206f2eb2ff08
+		summarizeBy: none
+		sourceColumn: School_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Class_ID
+		dataType: string
+		lineageTag: 5e67de8b-ebd9-5122-8810-6625d46efb56
+		summarizeBy: none
+		sourceColumn: Class_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Student_Name
+		dataType: string
+		lineageTag: 54f252f6-f4b0-5da9-8c5d-f015253b7252
+		summarizeBy: none
+		sourceColumn: Student_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 25006b49-a491-5738-9de2-2894934cd836
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_of_Birth
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 7db51294-c1f0-5369-ae65-d71eec5b7a90
+		summarizeBy: none
+		sourceColumn: Date_of_Birth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Grade
+		dataType: int64
+		formatString: 0
+		lineageTag: c7350392-0262-5624-b98f-d5006c4dc3f1
+		summarizeBy: none
+		sourceColumn: Grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Section
+		dataType: string
+		lineageTag: 03459f40-e210-5e8b-b626-d3ad2dc17b7a
+		summarizeBy: none
+		sourceColumn: Section
+
+		annotation SummarizationSetBy = Automatic
+
+	column Admission_Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2fd65b45-3e20-5c42-8d67-da789538c938
+		summarizeBy: none
+		sourceColumn: Admission_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Category
+		dataType: string
+		lineageTag: 95967744-ea62-5f73-bcf6-44d828332d38
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Transport_Mode
+		dataType: string
+		lineageTag: d59fa65b-0a90-5bd3-a3f0-7c4a7df69af0
+		summarizeBy: none
+		sourceColumn: Transport_Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Scholarship_Eligible
+		dataType: string
+		lineageTag: 4ef8f5b9-b1a6-532d-97c5-f67aa53ee5c7
+		summarizeBy: none
+		sourceColumn: Scholarship_Eligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column Student_Status
+		dataType: string
+		lineageTag: a3b96d82-3e01-5eca-b84f-da834e8450d0
+		summarizeBy: none
+		sourceColumn: Student_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Academic_Year
+		dataType: string
+		lineageTag: 40a2ffc9-5473-54e4-bc04-5d94df53734c
+		summarizeBy: none
+		sourceColumn: Academic_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Student Attendance %' =
+			VAR _Total = CALCULATE(COUNTROWS(Attendance))
+			VAR _Present = CALCULATE(COUNTROWS(Attendance), Attendance[Attendance_Status] IN {"Present", "Late"})
+			VAR _Half = CALCULATE(COUNTROWS(Attendance), Attendance[Attendance_Status] = "Half Day")
+			RETURN IF(_Total = 0, BLANK(), DIVIDE(_Present + 0.5 * _Half, _Total, 0))
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d08a24b2-1e2d-52bf-8f1f-ddd7ba2d26ed
+		summarizeBy: average
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Student Avg Exam %' =
+			VAR _Avg = CALCULATE(AVERAGE(Exam_Results[Percentage]))
+			RETURN IF(ISBLANK(_Avg), BLANK(), DIVIDE(_Avg, 100, 0))
+		dataType: double
+		formatString: 0.0%
+		lineageTag: eca81622-98ce-578d-b137-7cc8769ade6d
+		summarizeBy: average
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Student Pending Balance' = CALCULATE(SUM(Fees[Balance])) + 0
+		dataType: double
+		formatString: ₹#,##0
+		lineageTag: aed7d5cd-3dc0-52af-b663-cab434ad703d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Tier Sort' =
+			IF(
+			    Students[Student_Status] <> "Active", 4,
+			    IF(
+			        Students[Student Attendance %] < 0.85 || Students[Student Avg Exam %] < 0.50, 1,
+			        IF(Students[Student Attendance %] <= 0.90 || Students[Student Pending Balance] > 10000, 2, 3)
+			    )
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 42f29d19-ec89-50d8-a4ad-d97bb1f93ea8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Tier' =
+			IF(
+			    Students[Student_Status] <> "Active", "Inactive",
+			    IF(
+			        Students[Student Attendance %] < 0.85 || Students[Student Avg Exam %] < 0.50, "High Risk",
+			        IF(Students[Student Attendance %] <= 0.90 || Students[Student Pending Balance] > 10000, "Watchlist", "Safe")
+			    )
+			)
+		dataType: string
+		lineageTag: d1ef317a-47b5-592f-a296-9e49c8ffe96e
+		summarizeBy: none
+		sortByColumn: 'Risk Tier Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Students = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),
+					SheetData = Source{[Item="Students",Kind="Sheet"]}[Data],
+					PromotedHeaders = Table.PromoteHeaders(SheetData, [PromoteAllScalars=true]),
+					ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Student_ID", type text}, {"School_ID", type text}, {"Class_ID", type text}, {"Student_Name", type text}, {"Gender", type text}, {"Date_of_Birth", type date}, {"Grade", Int64.Type}, {"Section", type text}, {"Admission_Date", type date}, {"Category", type text}, {"Transport_Mode", type text}, {"Scholarship_Eligible", type text}, {"Student_Status", type text}, {"Academic_Year", type text}}, "en-US")
+				in
+					ChangedType
+

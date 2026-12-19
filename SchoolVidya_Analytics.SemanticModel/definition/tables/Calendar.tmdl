@@ -1,0 +1,110 @@
+table Calendar
+	lineageTag: 90596393-5c87-5c93-bc3f-80968e126d54
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 69680c14-d2df-5b6e-84ad-add3b12996ef
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 881ab196-a43e-57d1-935f-53d21ad2f113
+		summarizeBy: none
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 4437f51d-f442-50c1-8bf1-fab073a80e9f
+		summarizeBy: none
+		sourceColumn: [MonthNumber]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 3fe1733e-c218-50b1-9ccd-482cfac4027f
+		summarizeBy: none
+		sourceColumn: [MonthName]
+		sortByColumn: FiscalMonthOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear
+		dataType: string
+		lineageTag: f9ae5bfd-8bb9-527e-9349-4a020eb74d86
+		summarizeBy: none
+		sourceColumn: [MonthYear]
+		sortByColumn: YearMonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 512b72a2-6ba9-5c1e-86b7-d1383194b016
+		summarizeBy: none
+		sourceColumn: [YearMonthSort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalMonthOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 156ae3be-0378-554f-bcdc-e1574768b1e3
+		summarizeBy: none
+		sourceColumn: [FiscalMonthOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Academic_Year
+		dataType: string
+		lineageTag: 17df76ed-df68-5781-8905-651cec96cd47
+		summarizeBy: none
+		sourceColumn: [Academic_Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 4e1985ba-0c05-514c-926c-c93bf5b1daae
+		summarizeBy: none
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		dataType: string
+		lineageTag: 7d084cfc-0675-5510-a660-c0c99b528c61
+		summarizeBy: none
+		sourceColumn: [DayOfWeek]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDAR(DATE(2026, 4, 1), DATE(2027, 3, 31)),
+				    "Year", YEAR([Date]),
+				    "MonthNumber", MONTH([Date]),
+				    "MonthName", FORMAT([Date], "MMM"),
+				    "MonthYear", FORMAT([Date], "MMM YYYY"),
+				    "YearMonthSort", YEAR([Date]) * 100 + MONTH([Date]),
+				    "FiscalMonthOrder", IF(MONTH([Date]) >= 4, MONTH([Date]) - 3, MONTH([Date]) + 9),
+				    "Academic_Year", IF(MONTH([Date]) >= 4, FORMAT(YEAR([Date]), "0") & "-" & RIGHT(FORMAT(YEAR([Date]) + 1, "0"), 2), FORMAT(YEAR([Date]) - 1, "0") & "-" & RIGHT(FORMAT(YEAR([Date]), "0"), 2)),
+				    "Quarter", "Q" & FORMAT(IF(MONTH([Date]) >= 4, ROUNDUP((MONTH([Date]) - 3) / 3, 0), 4), "0"),
+				    "DayOfWeek", FORMAT([Date], "ddd")
+				)
+

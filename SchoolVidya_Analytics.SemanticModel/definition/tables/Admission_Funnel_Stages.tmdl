@@ -1,0 +1,35 @@
+table Admission_Funnel_Stages
+	lineageTag: 890f9d87-c801-5c57-a8e4-03ceecf7e95d
+
+	column StageOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 538fcbce-a230-563c-8a14-27aaa8ea8137
+		summarizeBy: none
+		sourceColumn: [StageOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stage
+		dataType: string
+		lineageTag: 02515b50-6bbd-5a8b-91eb-6bfd62e8bd49
+		summarizeBy: none
+		sourceColumn: [Stage]
+		sortByColumn: StageOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Admission_Funnel_Stages = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "StageOrder", INTEGER,
+				    "Stage", STRING,
+				    {
+				        {1, "Enquiries / Applications"},
+				        {2, "Shortlisted / Reviewed"},
+				        {3, "Admitted"}
+				    }
+				)
+

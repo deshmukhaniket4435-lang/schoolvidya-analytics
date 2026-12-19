@@ -1,0 +1,5 @@
+expression ExcelFilePath = "D:\Field project\SchoolVidya_Student_Management_Analytics_Dataset.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3da7d1e8-aef8-5800-9ecc-2a6ea67d97b5
+
+	annotation PBI_ResultType = Text
+

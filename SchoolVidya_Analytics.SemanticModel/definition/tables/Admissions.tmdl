@@ -1,0 +1,75 @@
+table Admissions
+	lineageTag: 55b6945d-5fc6-5bee-9d3d-2a99bf55f4be
+
+	column Application_ID
+		dataType: string
+		isKey
+		lineageTag: 922a3de9-7261-5744-9298-6307c699efba
+		summarizeBy: none
+		sourceColumn: Application_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column School_ID
+		dataType: string
+		lineageTag: e7f4d225-141d-566b-9951-c664a31a8558
+		summarizeBy: none
+		sourceColumn: School_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Application_Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 9b76a72e-abc4-589d-8dae-11fa210b970f
+		summarizeBy: none
+		sourceColumn: Application_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Applied_Grade
+		dataType: int64
+		formatString: 0
+		lineageTag: fa7cb2e8-483d-584a-9d44-b19bbc49fa6d
+		summarizeBy: none
+		sourceColumn: Applied_Grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lead_Source
+		dataType: string
+		lineageTag: ce579f7b-7880-5a27-aa7b-9295af506a8f
+		summarizeBy: none
+		sourceColumn: Lead_Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column Application_Status
+		dataType: string
+		lineageTag: 641a5c0b-0746-5670-96c4-2cb154137d65
+		summarizeBy: none
+		sourceColumn: Application_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Applicant_Name
+		dataType: string
+		lineageTag: bbc8783c-24d2-5b32-9229-00553a2acc0e
+		summarizeBy: none
+		sourceColumn: Applicant_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Admissions = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),
+					SheetData = Source{[Item="Admissions",Kind="Sheet"]}[Data],
+					PromotedHeaders = Table.PromoteHeaders(SheetData, [PromoteAllScalars=true]),
+					ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Application_ID", type text}, {"School_ID", type text}, {"Application_Date", type date}, {"Applied_Grade", Int64.Type}, {"Lead_Source", type text}, {"Application_Status", type text}, {"Applicant_Name", type text}}, "en-US")
+				in
+					ChangedType
+

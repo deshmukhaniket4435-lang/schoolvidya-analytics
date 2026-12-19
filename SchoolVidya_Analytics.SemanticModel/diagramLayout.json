@@ -1,0 +1,191 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1272.1311643738682,
+            "y": 635.14516997192629
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "95773630-fd73-588d-b50f-ca48a2c3f505",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1556.1311643738682,
+            "y": 721.14516997192629
+          },
+          "nodeIndex": "Admission_Funnel_Stages",
+          "nodeLineageTag": "890f9d87-c801-5c57-a8e4-03ceecf7e95d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 771.33172434686423,
+            "y": 1272.2903399438526
+          },
+          "nodeIndex": "Admissions",
+          "nodeLineageTag": "55b6945d-5fc6-5bee-9d3d-2a99bf55f4be",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 877.3057489185079,
+            "y": -45.929671972118285
+          },
+          "nodeIndex": "Attendance",
+          "nodeLineageTag": "f75d6da2-bf2c-5ac7-9b51-4908ecb95c7e",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 629.6709440455212,
+            "y": 307.19003524891059
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "90596393-5c87-5c93-bc3f-80968e126d54",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 64.73139049739757,
+            "y": 1008.6762346192893
+          },
+          "nodeIndex": "Classes",
+          "nodeLineageTag": "a39c9ff5-9572-58a9-a7ea-a62bb0b081ac",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 389.99690730839689
+          },
+          "nodeIndex": "ERP_Activity",
+          "nodeLineageTag": "6dc0ad02-a570-5baa-bd5a-c2df27397dd4",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1038.1311643738682,
+            "y": 307.25418956093131
+          },
+          "nodeIndex": "Exam_Results",
+          "nodeLineageTag": "9beb24b5-a6a5-55bb-8031-833a6eab3ae7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1840.1311643738682,
+            "y": 685.14516997192629
+          },
+          "nodeIndex": "Fee_Recovery_Sim",
+          "nodeLineageTag": "5d6ed8bb-a339-5aa1-a144-fb085a3a11f5",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 412.27584437492521,
+            "y": -50
+          },
+          "nodeIndex": "Fees",
+          "nodeLineageTag": "537ec6fc-7eb2-5eea-a6c8-03ff5c0ffe12",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 620.009519762329,
+            "y": 1019.1143194003242
+          },
+          "nodeIndex": "Schools",
+          "nodeLineageTag": "787ec905-b621-5ba9-a50f-75107a024b43",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.87144556679004,
+            "y": 655.547209459886
+          },
+          "nodeIndex": "Students",
+          "nodeLineageTag": "63783c3b-e401-50ef-9a40-8bbc8f0c6d82",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 353.99045518468165,
+            "y": 1274.5496633463649
+          },
+          "nodeIndex": "Teachers",
+          "nodeLineageTag": "8817ed1e-4026-573d-8921-20ae71067699",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

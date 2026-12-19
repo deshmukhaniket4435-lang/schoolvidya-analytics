@@ -1,0 +1,15 @@
+# Power BI local cache & machine-specific settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Excluded raw dataset & personal media
+SchoolVidya_Student_Management_Analytics_Dataset.xlsx
+WhatsApp Image *.jpeg
+WhatsApp Image *.jpg
+WhatsApp Image *.png
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

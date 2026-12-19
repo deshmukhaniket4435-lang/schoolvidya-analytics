@@ -1,0 +1,117 @@
+table Exam_Results
+	lineageTag: 9beb24b5-a6a5-55bb-8031-833a6eab3ae7
+
+	column Result_ID
+		dataType: string
+		isKey
+		lineageTag: 38a45ba4-ec78-5a7b-b9bd-de95a85124db
+		summarizeBy: none
+		sourceColumn: Result_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Student_ID
+		dataType: string
+		lineageTag: a9a75610-fae8-5e7f-8826-3e218c1ca3fe
+		summarizeBy: none
+		sourceColumn: Student_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column School_ID
+		dataType: string
+		lineageTag: aaed22bd-5e21-5e43-ac3e-e1cb68d6e856
+		summarizeBy: none
+		sourceColumn: School_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Class_ID
+		dataType: string
+		lineageTag: 15cdfa19-d1ba-5107-b077-7589c55c1e1c
+		summarizeBy: none
+		sourceColumn: Class_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Academic_Year
+		dataType: string
+		lineageTag: eec98474-9aba-5493-83ad-a979276bc2b4
+		summarizeBy: none
+		sourceColumn: Academic_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Exam_Name
+		dataType: string
+		lineageTag: cdba92dc-aed4-5bcc-b0c9-0c24f19b2ff1
+		summarizeBy: none
+		sourceColumn: Exam_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subject
+		dataType: string
+		lineageTag: 323304cf-54bc-5abf-aff0-650a09fd908f
+		summarizeBy: none
+		sourceColumn: Subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column Maximum_Marks
+		dataType: int64
+		formatString: 0
+		lineageTag: e698746b-52ac-53ee-920c-4c1c990b0f8e
+		summarizeBy: sum
+		sourceColumn: Maximum_Marks
+
+		annotation SummarizationSetBy = Automatic
+
+	column Marks_Obtained
+		dataType: int64
+		formatString: 0
+		lineageTag: ecb5cb40-0e40-55e3-9043-2c7b6c9e97e1
+		summarizeBy: sum
+		sourceColumn: Marks_Obtained
+
+		annotation SummarizationSetBy = Automatic
+
+	column Percentage
+		dataType: double
+		formatString: 0.0
+		lineageTag: a781d6c0-d413-5768-830e-fbbe15ea16c2
+		summarizeBy: average
+		sourceColumn: Percentage
+
+		annotation SummarizationSetBy = Automatic
+
+	column Result_Status
+		dataType: string
+		lineageTag: 4fc81e30-b37b-5e50-9d4c-f7b5b9122523
+		summarizeBy: none
+		sourceColumn: Result_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Exam_Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 69459e65-401a-59c4-b164-5be939fc8152
+		summarizeBy: none
+		sourceColumn: Exam_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Exam_Results = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),
+					SheetData = Source{[Item="Exam_Results",Kind="Sheet"]}[Data],
+					PromotedHeaders = Table.PromoteHeaders(SheetData, [PromoteAllScalars=true]),
+					ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Result_ID", type text}, {"Student_ID", type text}, {"School_ID", type text}, {"Class_ID", type text}, {"Academic_Year", type text}, {"Exam_Name", type text}, {"Subject", type text}, {"Maximum_Marks", Int64.Type}, {"Marks_Obtained", Int64.Type}, {"Percentage", type number}, {"Result_Status", type text}, {"Exam_Date", type date}}, "en-US")
+				in
+					ChangedType
+

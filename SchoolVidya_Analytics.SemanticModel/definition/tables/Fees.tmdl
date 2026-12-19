@@ -1,0 +1,145 @@
+table Fees
+	lineageTag: 537ec6fc-7eb2-5eea-a6c8-03ff5c0ffe12
+
+	column Fee_Transaction_ID
+		dataType: string
+		isKey
+		lineageTag: 2a79d981-7f4e-5d6e-8a48-3b27e30e5185
+		summarizeBy: none
+		sourceColumn: Fee_Transaction_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Student_ID
+		dataType: string
+		lineageTag: e5291242-4579-5931-8d95-9e418e4c72fb
+		summarizeBy: none
+		sourceColumn: Student_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column School_ID
+		dataType: string
+		lineageTag: 951cc36b-eb0e-51b7-8e5a-cf49686e792a
+		summarizeBy: none
+		sourceColumn: School_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Class_ID
+		dataType: string
+		lineageTag: 1894382d-c7f0-520a-aea7-0e1946bef9c6
+		summarizeBy: none
+		sourceColumn: Class_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Academic_Year
+		dataType: string
+		lineageTag: 5f07a111-02e1-5778-a896-c504f110efee
+		summarizeBy: none
+		sourceColumn: Academic_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fee_Type
+		dataType: string
+		lineageTag: ad562596-fc28-5016-8682-05262f885228
+		summarizeBy: none
+		sourceColumn: Fee_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Term
+		dataType: int64
+		formatString: 0
+		lineageTag: c5ca3252-fed8-5b06-96d0-11bccfdad1e0
+		summarizeBy: none
+		sourceColumn: Term
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount_Due
+		dataType: double
+		formatString: #,##0
+		lineageTag: d90f3503-e167-5785-bdc8-c23bd93ee424
+		summarizeBy: sum
+		sourceColumn: Amount_Due
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount_Paid
+		dataType: double
+		formatString: #,##0
+		lineageTag: cf5cbff3-8e2a-5a10-a0dc-b921dddffecb
+		summarizeBy: sum
+		sourceColumn: Amount_Paid
+
+		annotation SummarizationSetBy = Automatic
+
+	column Balance
+		dataType: double
+		formatString: #,##0
+		lineageTag: c23a4f95-787c-50d0-b80b-75ee4994635a
+		summarizeBy: sum
+		sourceColumn: Balance
+
+		annotation SummarizationSetBy = Automatic
+
+	column Due_Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3fc425e2-4b7f-5b28-b210-3adc288680b6
+		summarizeBy: none
+		sourceColumn: Due_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Payment_Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8a145142-1e84-5de6-81ce-7aabf2919c00
+		summarizeBy: none
+		sourceColumn: Payment_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Payment_Status
+		dataType: string
+		lineageTag: 36058fc0-777c-5e24-9318-88da7563c44b
+		summarizeBy: none
+		sourceColumn: Payment_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Payment_Mode
+		dataType: string
+		lineageTag: 25633618-1888-5e79-ae0d-532fc65df87a
+		summarizeBy: none
+		sourceColumn: Payment_Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ERP_Version
+		dataType: string
+		lineageTag: ded3efaa-622c-57d7-adcb-5a1f32110b3e
+		summarizeBy: none
+		sourceColumn: ERP_Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fees = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),
+					SheetData = Source{[Item="Fees",Kind="Sheet"]}[Data],
+					PromotedHeaders = Table.PromoteHeaders(SheetData, [PromoteAllScalars=true]),
+					ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Fee_Transaction_ID", type text}, {"Student_ID", type text}, {"School_ID", type text}, {"Class_ID", type text}, {"Academic_Year", type text}, {"Fee_Type", type text}, {"Term", Int64.Type}, {"Amount_Due", type number}, {"Amount_Paid", type number}, {"Balance", type number}, {"Due_Date", type date}, {"Payment_Date", type date}, {"Payment_Status", type text}, {"Payment_Mode", type text}, {"ERP_Version", type text}}, "en-US")
+				in
+					ChangedType
+

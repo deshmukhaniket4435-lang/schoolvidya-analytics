@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="sidebarGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#16243D"/>
+      <stop offset="100%" stop-color="#111C30"/>
+    </linearGradient>
+    <linearGradient id="softsperaGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main Canvas -->
+  <rect width="1920" height="1080" fill="#F1F5F9"/>
+
+  <!-- Left Navy Sidebar -->
+  <rect x="0" y="0" width="280" height="1080" fill="url(#sidebarGrad)"/>
+  <line x1="280" y1="0" x2="280" y2="1080" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Top Branding: Open Book Icon + SchoolVidya -->
+  <g transform="translate(140, 54)">
+    <path d="M-24,-12 C-16,-16 -6,-14 0,-8 C6,-14 16,-16 24,-12 L24,14 C16,10 6,12 0,18 C-6,12 -16,10 -24,14 Z"
+          fill="none" stroke="#E2E8F0" stroke-width="2.4" stroke-linejoin="round"/>
+    <line x1="0" y1="-8" x2="0" y2="18" stroke="#E2E8F0" stroke-width="2.2"/>
+    <line x1="-18" y1="-4" x2="-6" y2="-1" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-18" y1="3" x2="-6" y2="6" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="6" y1="-1" x2="18" y2="-4" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="6" y1="6" x2="18" y2="3" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <text x="140" y="106" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#FFFFFF">SchoolVidya</text>
+  <text x="140" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="500" fill="#94A3B8">ERP by Softspera</text>
+  <line x1="28" y1="158" x2="252" y2="158" stroke="#243554" stroke-width="1"/>
+
+  <!-- Bottom Branding: Softspera Technology -->
+  <line x1="28" y1="956" x2="252" y2="956" stroke="#243554" stroke-width="1"/>
+  <g transform="translate(52, 996)">
+    <rect x="-18" y="-18" width="36" height="36" rx="9" fill="url(#softsperaGrad)" opacity="0.18"/>
+    <path d="M9,-9 C3,-12 -7,-10 -8,-4 C-9,2 9,0 8,7 C7,13 -4,14 -10,10"
+          fill="none" stroke="url(#softsperaGrad)" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+  <text x="82" y="993" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">Softspera</text>
+  <text x="82" y="1014" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#94A3B8">Technology</text>
+</svg>

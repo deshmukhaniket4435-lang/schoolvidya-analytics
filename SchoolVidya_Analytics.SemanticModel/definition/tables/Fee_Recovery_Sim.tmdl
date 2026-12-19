@@ -1,0 +1,16 @@
+table Fee_Recovery_Sim
+	lineageTag: 5d6ed8bb-a339-5aa1-a144-fb085a3a11f5
+
+	column Recovery_Rate
+		dataType: double
+		formatString: 0%
+		lineageTag: 73b616ab-07e0-5af7-8d32-dde83a82ce31
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fee_Recovery_Sim = calculated
+		mode: import
+		source = GENERATESERIES(0, 1, 0.1)
+

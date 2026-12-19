@@ -1,0 +1,74 @@
+table Classes
+	lineageTag: a39c9ff5-9572-58a9-a7ea-a62bb0b081ac
+
+	column Class_ID
+		dataType: string
+		isKey
+		lineageTag: da53f2cd-43a0-5e46-9483-64c9e9ae842e
+		summarizeBy: none
+		sourceColumn: Class_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column School_ID
+		dataType: string
+		lineageTag: 95a20cb6-fb18-5608-876a-3892f1cb84f5
+		summarizeBy: none
+		sourceColumn: School_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grade
+		dataType: int64
+		formatString: 0
+		lineageTag: cb31ce65-a196-572a-ba95-7b53d4c4c62c
+		summarizeBy: none
+		sourceColumn: Grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Section
+		dataType: string
+		lineageTag: 2c88d71a-f594-5ea4-8ead-9ba56181bf79
+		summarizeBy: none
+		sourceColumn: Section
+
+		annotation SummarizationSetBy = Automatic
+
+	column Academic_Year
+		dataType: string
+		lineageTag: 9e8f1b67-f22f-5232-9474-7d0b40718256
+		summarizeBy: none
+		sourceColumn: Academic_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Class_Teacher_ID
+		dataType: string
+		lineageTag: 4846b6f0-f17b-5c04-b101-3f84573bb62a
+		summarizeBy: none
+		sourceColumn: Class_Teacher_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grade_Roman
+		dataType: string
+		lineageTag: 32b091ad-ba1c-5528-9cdb-32d42dc167b8
+		summarizeBy: none
+		sourceColumn: Grade_Roman
+		sortByColumn: Grade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Classes = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),
+					SheetData = Source{[Item="Classes",Kind="Sheet"]}[Data],
+					PromotedHeaders = Table.PromoteHeaders(SheetData, [PromoteAllScalars=true]),
+					ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Class_ID", type text}, {"School_ID", type text}, {"Grade", Int64.Type}, {"Section", type text}, {"Academic_Year", type text}, {"Class_Teacher_ID", type text}}, "en-US"),
+					AddedGradeRoman = Table.AddColumn(ChangedType, "Grade_Roman", each if [Grade] = 1 then "I" else if [Grade] = 2 then "II" else if [Grade] = 3 then "III" else if [Grade] = 4 then "IV" else if [Grade] = 5 then "V" else if [Grade] = 6 then "VI" else if [Grade] = 7 then "VII" else if [Grade] = 8 then "VIII" else if [Grade] = 9 then "IX" else if [Grade] = 10 then "X" else Text.From([Grade]), type text)
+				in
+					AddedGradeRoman
+
